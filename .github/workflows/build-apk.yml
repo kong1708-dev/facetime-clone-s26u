@@ -22,17 +22,17 @@ jobs:
       - name: Accept Android SDK licenses & install Platform 37.0
         shell: bash
         run: |
-        SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-        SDK_MANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
-        if [ ! -x "$SDK_MANAGER" ]; then
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDK_MANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_MANAGER" ]; then
            echo "sdkmanager not found at $SDK_MANAGER"
            exit 1
-         fi
-         yes | "$SDK_MANAGER" --licenses > /dev/null || true
-         "$SDK_MANAGER" "platforms;android-37.0" "build-tools;37.0.0"
-         ln -sfn "$SDK_DIR/platforms/android-37.0" "$SDK_DIR/platforms/android-37"
-         ls -l "$SDK_DIR/platforms" | grep android-37
-         
+           fi
+           yes | "$SDK_MANAGER" --licenses > /dev/null || true
+           "$SDK_MANAGER" "platforms;android-37.0" "build-tools;37.0.0"
+           ln -sfn "$SDK_DIR/platforms/android-37.0" "$SDK_DIR/platforms/android-37"
+           ls -l "$SDK_DIR/platforms" | grep android-37
+      
       - name: Set up Gradle 9.5.0
         uses: gradle/actions/setup-gradle@v4
         with:
