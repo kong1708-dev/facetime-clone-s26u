@@ -18,18 +18,21 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Accept Android SDK licenses & install Platform 37
+          
+      - name: Accept Android SDK licenses & install Platform 37.0
         shell: bash
         run: |
-          SDK_MANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDK_MANAGER" ]; then
-            echo "sdkmanager not found at $SDK_MANAGER; relying on preinstalled SDK tools or Android Studio."
-            exit 1
-          fi
-          yes | "$SDK_MANAGER" --licenses > /dev/null || true
-          "$SDK_MANAGER" "platforms;android-37"
-
+        SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+        SDK_MANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+        if [ ! -x "$SDK_MANAGER" ]; then
+           echo "sdkmanager not found at $SDK_MANAGER"
+           exit 1
+         fi
+         yes | "$SDK_MANAGER" --licenses > /dev/null || true
+         "$SDK_MANAGER" "platforms;android-37.0" "build-tools;37.0.0"
+         ln -sfn "$SDK_DIR/platforms/android-37.0" "$SDK_DIR/platforms/android-37"
+         ls -l "$SDK_DIR/platforms" | grep android-37
+         
       - name: Set up Gradle 9.5.0
         uses: gradle/actions/setup-gradle@v4
         with:
