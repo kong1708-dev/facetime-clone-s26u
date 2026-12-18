@@ -56,7 +56,7 @@ fun SettingsSheet(
                 color = Color.White
             )
             Text(
-                text = "Tuned for Samsung Galaxy S26 Ultra (6.9" QHD+ 120Hz OLED · Snapdragon 8 Elite Gen 5)",
+                text = "Tuned for Samsung Galaxy S26 Ultra (6.9-inch QHD+ 120Hz OLED · Snapdragon 8 Elite Gen 5)",
                 style = MaterialTheme.typography.labelSmall,
                 color = FaceTimeColors.LabelSecondary
             )
