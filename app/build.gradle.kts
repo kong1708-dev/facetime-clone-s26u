@@ -6,7 +6,12 @@ plugins {
 
 android {
     namespace = "com.clone.facetime"
-    compileSdk = 37
+     compileSdk {
+     version = release(37) {
+         minorApiLevel = 0
+     }
+ }
+
 
     defaultConfig {
         applicationId = "com.clone.facetime"
